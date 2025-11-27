@@ -1,11 +1,4 @@
-test_case_id,company_name,ticker,industry,fiscal_year,difficulty,source_file,revenue,net_income,total_assets,total_liabilities,shareholders_equity,current_assets,current_liabilities,inventory,cash,total_debt,ebit,interest_expense,cogs,accounts_receivable,expected_current_ratio,expected_quick_ratio,expected_debt_to_equity,expected_net_margin,expected_roe,expected_roa,key_risks,key_insights,notes
-TC001,Apple Inc.,AAPL,Technology,2024,Medium,apple-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Large-cap tech baseline test case - TO BE FILLED"
-TC002,Walmart Inc.,WMT,Retail,2024,Medium,walmart-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Retail baseline - different margin profile - TO BE FILLED"
-TC003,Tesla Inc.,TSLA,Automotive,2024,Hard,tesla-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"High volatility - tests handling of unusual metrics - TO BE FILLED"
-TC004,Johnson & Johnson,JNJ,Healthcare,2024,Medium,jnj-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Defensive stock - stable metrics - TO BE FILLED"
-TC005,JPMorgan Chase,JPM,Financial Services,2024,Hard,jpm-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Bank - requires different ratio framework - TO BE FILLED"
-TC006,Salesforce,CRM,Software/SaaS,2024,Hard,crm-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"SaaS metrics - subscription model - TO BE FILLED"
-TC007,Caterpillar Inc.,CAT,Manufacturing,2024,Medium,cat-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Traditional industrial - cyclical business - TO BE FILLED"
-TC008,Prologis Inc.,PLD,REIT,2024,Hard,pld-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"REIT - requires FFO analysis not net income - TO BE FILLED"
-TC009,Procter & Gamble,PG,Consumer Goods,2024,Easy,pg-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Stable consumer staples - good baseline - TO BE FILLED"
-TC010,Moderna Inc.,MRNA,Biotech,2024,Hard,mrna-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Biotech - volatile revenue - TO BE FILLED"
+test_case_id,company_name,ticker,industry,fiscal_year,difficulty,revenue,cogs,gross_profit,operating_income,net_income,interest_expense,ebit,total_assets,total_liabilities,shareholders_equity,current_assets,current_liabilities,inventory,cash,accounts_receivable,total_debt,expected_current_ratio,expected_quick_ratio,expected_cash_ratio,expected_gross_margin,expected_net_margin,expected_roe,expected_roa,expected_debt_to_equity,expected_interest_coverage,notes
+TC001,Apple Inc.,AAPL,Technology,2024,Medium,391035,210352,180683,123216,93736,3000,126216,364980,308030,56950,152987,176392,7286,29943,33410,106629,0.87,0.83,0.17,0.462,0.240,1.646,0.257,1.87,42.1,Large-cap tech with negative working capital by design
+TC009,Procter & Gamble,PG,Consumer Goods,2024,Easy,84039,42284,41755,18977,14879,438,21600,125248,72943,52305,25387,36119,7029,9590,5812,35600,0.70,0.51,0.27,0.497,0.177,0.284,0.119,0.68,49.3,Defensive consumer staples company
+TC005,JPMorgan Chase,JPM,Financial Services,2024,Hard,177600,0,0,0,58471,0,0,4000000,3655000,345000,0,0,0,0,0,0,NA,NA,NA,NA,0.329,0.180,0.015,NA,NA,Bank - uses different metrics: ROE 18% / ROA 1.5% / CET1 15.7% / ROTCE 22%
