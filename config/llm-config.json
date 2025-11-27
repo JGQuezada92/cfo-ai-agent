@@ -1,0 +1,77 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-11-25",
+  
+  "active_model": "gemini",
+  
+  "models": {
+    "gemini": {
+      "provider": "google",
+      "model_id": "gemini-2.0-flash",
+      "max_tokens": 8192,
+      "temperature": 0.3,
+      "credential_name": "Google Gemini API",
+      "notes": "Fast, cost-effective for most tasks"
+    },
+    "gemini-pro": {
+      "provider": "google", 
+      "model_id": "gemini-1.5-pro",
+      "max_tokens": 8192,
+      "temperature": 0.3,
+      "credential_name": "Google Gemini API",
+      "notes": "More capable, use for complex analysis"
+    },
+    "claude": {
+      "provider": "anthropic",
+      "model_id": "claude-sonnet-4-20250514",
+      "max_tokens": 8192,
+      "temperature": 0.3,
+      "credential_name": "Anthropic Claude API",
+      "notes": "Strong reasoning, good for financial analysis"
+    },
+    "claude-haiku": {
+      "provider": "anthropic",
+      "model_id": "claude-3-5-haiku-20241022",
+      "max_tokens": 8192,
+      "temperature": 0.3,
+      "credential_name": "Anthropic Claude API",
+      "notes": "Faster, cheaper, use for simple tasks"
+    }
+  },
+  
+  "judge_model_mapping": {
+    "gemini": "claude",
+    "gemini-pro": "claude",
+    "claude": "gemini",
+    "claude-haiku": "gemini"
+  },
+  
+  "evaluation_thresholds": {
+    "objective_accuracy_minimum": 0.85,
+    "judge_score_minimum": 7.0,
+    "client_ready_minimum": 0.70,
+    "latency_maximum_seconds": 120,
+    "cost_per_analysis_maximum_usd": 0.50
+  },
+
+  "n8n_setup": {
+    "variables_required": [
+      {
+        "name": "ACTIVE_MODEL",
+        "description": "Controls which LLM is used",
+        "valid_values": ["gemini", "claude", "gemini-pro", "claude-haiku"],
+        "default": "gemini"
+      }
+    ],
+    "credentials_required": [
+      {
+        "name": "Google Gemini API",
+        "type": "Google Gemini (PaLM) API"
+      },
+      {
+        "name": "Anthropic Claude API", 
+        "type": "Anthropic API"
+      }
+    ]
+  }
+}

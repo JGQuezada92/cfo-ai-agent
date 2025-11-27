@@ -1,0 +1,48 @@
+# API Keys and Secrets
+*.env
+.env.*
+api-keys*.txt
+*secret*
+*credentials*
+
+# n8n specific
+*.db
+*.sqlite
+
+# Evaluation results with sensitive data
+evaluation/results/*.json
+evaluation/results/*.csv
+
+# Uploaded financial documents (may contain sensitive data)
+uploads/
+input-files/
+*.pdf
+*.xlsx
+*.xls
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node modules (if any local tools)
+node_modules/
+
+# Python virtual environments
+venv/
+.venv/
+__pycache__/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

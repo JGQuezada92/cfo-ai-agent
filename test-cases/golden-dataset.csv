@@ -1,0 +1,11 @@
+test_case_id,company_name,ticker,industry,fiscal_year,difficulty,source_file,revenue,net_income,total_assets,total_liabilities,shareholders_equity,current_assets,current_liabilities,inventory,cash,total_debt,ebit,interest_expense,cogs,accounts_receivable,expected_current_ratio,expected_quick_ratio,expected_debt_to_equity,expected_net_margin,expected_roe,expected_roa,key_risks,key_insights,notes
+TC001,Apple Inc.,AAPL,Technology,2024,Medium,apple-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Large-cap tech baseline test case - TO BE FILLED"
+TC002,Walmart Inc.,WMT,Retail,2024,Medium,walmart-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Retail baseline - different margin profile - TO BE FILLED"
+TC003,Tesla Inc.,TSLA,Automotive,2024,Hard,tesla-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"High volatility - tests handling of unusual metrics - TO BE FILLED"
+TC004,Johnson & Johnson,JNJ,Healthcare,2024,Medium,jnj-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Defensive stock - stable metrics - TO BE FILLED"
+TC005,JPMorgan Chase,JPM,Financial Services,2024,Hard,jpm-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Bank - requires different ratio framework - TO BE FILLED"
+TC006,Salesforce,CRM,Software/SaaS,2024,Hard,crm-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"SaaS metrics - subscription model - TO BE FILLED"
+TC007,Caterpillar Inc.,CAT,Manufacturing,2024,Medium,cat-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Traditional industrial - cyclical business - TO BE FILLED"
+TC008,Prologis Inc.,PLD,REIT,2024,Hard,pld-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"REIT - requires FFO analysis not net income - TO BE FILLED"
+TC009,Procter & Gamble,PG,Consumer Goods,2024,Easy,pg-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Stable consumer staples - good baseline - TO BE FILLED"
+TC010,Moderna Inc.,MRNA,Biotech,2024,Hard,mrna-10k-2024.pdf,,,,,,,,,,,,,,,,,,,,"Biotech - volatile revenue - TO BE FILLED"

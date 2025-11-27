@@ -1,0 +1,125 @@
+{
+  "name": "LLM - Gemini",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ea172435-0af8-45e3-9936-6e6b709ab4de",
+      "name": "When Called By Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.system_prompt || \"You are a helpful assistant.\" }}\n\n     {{ $json.user_message || \"Hello\" }}"
+      },
+      "id": "23ba043b-ee5c-46d6-be1f-62e08e32aa9f",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "3aecd86b-fbb6-4241-948e-ab91f3f16637",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        208
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0jKaJSiRr0mEGUHE",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\n\n// Check for errors or empty responses\nif (!response) {\n  return {\n    json: {\n      content: '',\n      model_used: 'gemini',\n      provider: 'google',\n      timestamp: new Date().toISOString(),\n      status: 'error',\n      error_message: 'No response received from Gemini'\n    }\n  };\n}\n\n// Check if the response indicates an error\nif (response.error) {\n  return {\n    json: {\n      content: '',\n      model_used: 'gemini',\n      provider: 'google',\n      timestamp: new Date().toISOString(),\n      status: 'error',\n      error_message: response.error.message || response.error || 'Unknown Gemini error'\n    }\n  };\n}\n\n// Extract content - handle multiple possible response formats\nlet content = '';\nif (response.text) {\n  content = response.text;\n} else if (response.output) {\n  content = response.output;\n} else if (response.response) {\n  content = response.response;\n} else if (typeof response === 'string') {\n  content = response;\n}\n\n// Return successful response\nreturn {\n  json: {\n    content: content,\n    model_used: 'gemini',\n    provider: 'google',\n    timestamp: new Date().toISOString(),\n    status: content ? 'success' : 'error',\n    error_message: content ? null : 'Empty response from Gemini'\n  }\n};"
+      },
+      "id": "d20a3176-c92e-49a2-95d0-231ab1cac910",
+      "name": "Format Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Called By Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Format Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8888e03e-0c69-4dff-9624-a9a533089ee3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0e91e892f77f313d1c80c2e3264847819a1bbcefaa2d3d756df15c0306f6656b"
+  },
+  "id": "1E3mJbjS0N7GhzCa",
+  "tags": [
+    {
+      "updatedAt": "2025-11-26T00:39:16.254Z",
+      "createdAt": "2025-11-26T00:39:16.254Z",
+      "id": "QxRsTJdtmt06jbVY",
+      "name": "CFO-AI-Agent"
+    },
+    {
+      "updatedAt": "2025-11-26T01:52:33.712Z",
+      "createdAt": "2025-11-26T01:52:33.712Z",
+      "id": "hwTsq3OSJ7zpDvxr",
+      "name": "LLM-Sub-Workflow"
+    }
+  ]
+}
